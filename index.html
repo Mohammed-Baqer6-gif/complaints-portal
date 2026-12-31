@@ -332,30 +332,34 @@
         const qs = QUESTION_BANK[cat] || [];
         const box = document.createElement("div");
         box.className = "q-group";
-        box.innerHTML = `<h3>${escapeHtml(cat)}</h3>` + qs.map((q, idx) => `
-          <div class="q-item">
-            <div><strong>${idx + 1}- ${escapeHtml(q.text)}</strong></div>
-            <div class="tf-row">
-              <label><input type="radio" name="${q.id}" value="صحيح" onchange="toggleExtra('${q.id}', ${q.hasExtra}, true)" /> صحيح</label>
-              <label><input type="radio" name="${q.id}" value="خطأ" onchange="toggleExtra('${q.id}', ${q.hasExtra}, false)" /> خطأ</label>
-            </div>
-            ${q.hasExtra ? `
-              <div id="extra_${q.id}" class="hidden" style="margin-top:10px;">
-                <textarea id="extra_text_${q.id}" rows="2" placeholder="اكتب سؤالك هنا..."></textarea>
+        box.innerHTML = `<h3>${escapeHtml(cat)}</h3>` + qs.map((q, idx) => {
+          const yesLabel = q.hasExtra ? "نعم لدي" : "نعم";
+          const noLabel = q.hasExtra ? "لا ليس لدي" : "لا";
+          return `
+            <div class="q-item">
+              <div><strong>${idx + 1}- ${escapeHtml(q.text)}</strong></div>
+              <div class="tf-row">
+                <label><input type="radio" name="${q.id}" value="${yesLabel}" onchange="toggleExtra('${q.id}', ${q.hasExtra}, true)" /> ${yesLabel}</label>
+                <label><input type="radio" name="${q.id}" value="${noLabel}" onchange="toggleExtra('${q.id}', ${q.hasExtra}, false)" /> ${noLabel}</label>
               </div>
-            ` : ""}
-          </div>
-        `).join("");
+              ${q.hasExtra ? `
+                <div id="extra_${q.id}" class="hidden" style="margin-top:10px;">
+                  <textarea id="extra_text_${q.id}" rows="2" placeholder="اكتب سؤالك هنا..."></textarea>
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }).join("");
         container.appendChild(box);
       });
 
       goStep("questions");
     }
 
-    function toggleExtra(qId, hasExtra, isTrue) {
+    function toggleExtra(qId, hasExtra, isYes) {
       if (!hasExtra) return;
       const el = document.getElementById("extra_" + qId);
-      if (el) el.classList.toggle("hidden", !isTrue);
+      if (el) el.classList.toggle("hidden", !isYes);
     }
 
     async function submitComplaint() {
@@ -370,7 +374,7 @@
             return alert(`يرجى الإجابة على السؤال التالي في قسم (${cat}):\n${q.text}`);
           }
           const ansObj = { question: q.text, answer: picked.value };
-          if (q.hasExtra && picked.value === "صحيح") {
+          if (q.hasExtra && picked.value === "نعم لدي") {
             const extraVal = (document.getElementById("extra_text_" + q.id)?.value || "").trim();
             if (!extraVal) return alert(`يرجى كتابة سؤالك الإضافي في قسم (${cat}).`);
             ansObj.extraQuestion = extraVal;
