@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة الشكاوى الرسمية — م.د. رغيد داود</title>
+  <style>
+    :root {
+      --bg: #080611;
+      --card: #130f26;
+      --card2: #1c1638;
+      --text: #f6f2ff;
+      --muted: #c4b5fd;
+      --blue: #38bdf8;
+      --purple: #8b5cf6;
+      --pink: #ec4899;
+      --pink-soft: #f472b6;
+      --border: #3b2a68;
+      --danger: #fb7185;
+      --success: #38bdf8;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.24), transparent 42%),
+        radial-gradient(circle at 52% 0%, rgba(236, 72, 153, 0.18), transparent 44%),
+        radial-gradient(circle at 90% 20%, rgba(56, 189, 248, 0.18), transparent 42%),
+        var(--bg);
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 24px 16px 60px; }
+    header {
+      background: linear-gradient(135deg, rgba(56,189,248,0.16), rgba(139,92,246,0.22), rgba(236,72,153,0.18));
+      border: 1px solid var(--border); border-radius: 18px; padding: 22px;
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+    }
+    h1 { margin: 0; font-size: 1.45rem; }
+    h2 { margin-top: 0; font-size: 1.2rem; color: #fae8ff; }
+    .sub { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .status {
+      font-size: 0.85rem; padding: 6px 12px; border-radius: 999px;
+      border: 1px solid rgba(244, 114, 182, 0.45); color: var(--pink-soft);
+      background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(236,72,153,0.14));
+    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px; margin-top: 18px; }
+    .notice {
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      background: linear-gradient(135deg, rgba(56,189,248,0.08), rgba(139,92,246,0.14), rgba(236,72,153,0.1));
+      border-radius: 14px;
+      padding: 16px 18px;
+      line-height: 1.8;
+    }
+    .safe-badge {
+      display: inline-block; margin-top: 10px; padding: 6px 14px;
+      border-radius: 999px; font-weight: 700; font-size: 0.92rem;
+      background: linear-gradient(135deg, rgba(56,189,248,0.18), rgba(236,72,153,0.22));
+      color: #fdf2f8; border: 1px solid rgba(244, 114, 182, 0.48);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 0.9rem; color: var(--pink-soft); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card2); color: var(--text); outline: none; font-size: 0.95rem;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--pink-soft);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18);
+    }
+    .btn {
+      cursor: pointer; border: 1px solid transparent; border-radius: 12px; padding: 11px 20px;
+      font-weight: 600; color: #fff;
+      background: linear-gradient(135deg, var(--blue), var(--purple), var(--pink));
+      font-size: 0.95rem;
+    }
+    .btn-outline { background: var(--card2); border-color: var(--border); color: var(--text); }
+    .btn-danger { background: rgba(251, 113, 133, 0.15); border-color: rgba(251, 113, 133, 0.48); color: var(--danger); }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .role-btn {
+      padding: 20px; border-radius: 14px; border: 1px solid var(--border);
+      background: var(--card2); color: var(--text); cursor: pointer; text-align: center;
+      font-size: 1.05rem; font-weight: 700; transition: 0.15s;
+    }
+    .role-btn:hover {
+      border-color: var(--pink-soft);
+      background: linear-gradient(135deg, rgba(56,189,248,0.14), rgba(139,92,246,0.22), rgba(236,72,153,0.18));
+    }
+    .chk-item {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+      border-radius: 12px; border: 1px solid var(--border); background: var(--card2); cursor: pointer; margin: 0;
+    }
+    .chk-item input { width: auto; accent-color: var(--pink); }
+    .q-group {
+      border: 1px solid var(--border); background: var(--card2);
+      border-radius: 14px; padding: 16px; margin-top: 14px;
+    }
+    .q-group h3 { margin: 0 0 12px; font-size: 1.05rem; color: var(--pink-soft); }
+    .q-item {
+      padding: 12px; border-radius: 10px; background: rgba(8, 6, 17, 0.55);
+      border-right: 3px solid var(--purple); margin-top: 10px;
+    }
+    .tf-row { display: flex; gap: 16px; margin-top: 8px; flex-wrap: wrap; }
+    .tf-row label { display: flex; align-items: center; gap: 6px; margin: 0; cursor: pointer; color: var(--text); }
+    .tf-row input { width: auto; accent-color: var(--blue); }
+    .student-box {
+      border: 1px solid var(--border); background: var(--card2);
+      border-radius: 14px; padding: 16px; margin-top: 14px;
+    }
+    .entry {
+      border-right: 3px solid var(--pink-soft); padding: 10px 14px; margin-top: 10px;
+      background: rgba(8, 6, 17, 0.6); border-radius: 10px;
+    }
+    .hidden { display: none; }
+    .success-box {
+      text-align: center; padding: 30px 18px;
+      border: 1px solid rgba(244, 114, 182, 0.45);
+      background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(139,92,246,0.16), rgba(236,72,153,0.14));
+      border-radius: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>منصة الشكاوى الرسمية</h1>
+        <div class="sub">شكوى بحق التدريسي: <strong>م.د. رغيد داود</strong> — كلية علوم الحاسوب</div>
+      </div>
+      <div class="status" id="dbStatus">جاري الاتصال بـ Firebase...</div>
+    </header>
+
+    <!-- الشاشة 1: التنويه واختيار الصفة -->
+    <section class="card" id="step-role">
+      <div class="notice">
+        <strong>تنويه هام:</strong><br />
+        عزيزي الطالب، شكوتك سوف تصل إلى الجهات المعنية وستكون بياناتك الشخصية سرية تماماً، لا أحد يمكنه معرفة من اشتكى سوى عميد الكلية.
+        <br />
+        <span class="safe-badge">سرك في أمان</span>
+      </div>
+      <h2 style="margin-top:20px;">هل أنت:</h2>
+      <div class="grid-2">
+        <button type="button" class="role-btn" onclick="goStep('profile')">طالب</button>
+        <button type="button" class="role-btn" onclick="openDeanModal()">السيد عميد الكلية</button>
+      </div>
+    </section>
+
+    <!-- الشاشة 2: معلومات الطالب -->
+    <section class="card hidden" id="step-profile">
+      <h2>1. إدخال معلومات الطالب</h2>
+      <div class="grid-2">
+        <div>
+          <label>الاسم الثلاثي</label>
+          <input id="fullName" type="text" placeholder="أدخل اسمك الثلاثي" />
+        </div>
+        <div>
+          <label>القسم</label>
+          <select id="department">
+            <option value="">— اختر القسم —</option>
+            <option value="الذكاء الاصطناعي">الذكاء الاصطناعي</option>
+            <option value="امنية الحاسوب والامن السيبراني">امنية الحاسوب والامن السيبراني</option>
+            <option value="برمجيات">برمجيات</option>
+            <option value="ادارة الشبكات">ادارة الشبكات</option>
+            <option value="نظم المعلومات">نظم المعلومات</option>
+            <option value="الوسائط المتعددة والاعلام الرقمي">الوسائط المتعددة والاعلام الرقمي</option>
+          </select>
+        </div>
+        <div>
+          <label>المرحلة الدراسية</label>
+          <select id="stage">
+            <option value="">— اختر المرحلة —</option>
+            <option value="مرحلة اولى">مرحلة اولى</option>
+            <option value="مرحلة ثانية">مرحلة ثانية</option>
+            <option value="مرحلة ثالثة">مرحلة ثالثة</option>
+            <option value="مرحلة رابعة">مرحلة رابعة</option>
+          </select>
+        </div>
+        <div>
+          <label>نوع الدراسة</label>
+          <select id="studyType">
+            <option value="صباحي">صباحي</option>
+            <option value="مسائي">مسائي</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" onclick="saveProfileAndNext()">التالي</button>
+        <button type="button" class="btn btn-outline" onclick="goStep('role')">رجوع</button>
+      </div>
+    </section>
+
+    <!-- الشاشة 3: اختيار أسباب الشكوى -->
+    <section class="card hidden" id="step-categories">
+      <h2>2. اختر على ما تشتكي</h2>
+      <div class="sub" style="margin-bottom:14px;">يمكنك اختيار أكثر من خيار واحد.</div>
+      <div class="grid-3" id="categoriesGrid">
+        <label class="chk-item"><input type="checkbox" value="الكوزات" /> <span>الكوزات</span></label>
+        <label class="chk-item"><input type="checkbox" value="التقرير" /> <span>التقرير</span></label>
+        <label class="chk-item"><input type="checkbox" value="الواجبات" /> <span>الواجبات</span></label>
+        <label class="chk-item"><input type="checkbox" value="المناقشة" /> <span>المناقشة</span></label>
+        <label class="chk-item"><input type="checkbox" value="غيرها" id="catOther" onchange="toggleOtherInput()" /> <span>غيرها</span></label>
+      </div>
+      <div id="otherInputWrap" class="hidden" style="margin-top:14px;">
+        <label>اكتب تفاصيل الشكوى الأخرى</label>
+        <textarea id="otherDetails" rows="3" placeholder="اكتب هنا سبب الشكوى..."></textarea>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" onclick="goToQuestions()">التالي</button>
+        <button type="button" class="btn btn-outline" onclick="goStep('profile')">رجوع</button>
+      </div>
+    </section>
+
+    <!-- الشاشة 4: أسئلة الشكوى -->
+    <section class="card hidden" id="step-questions">
+      <h2>3. أسئلة الشكوى</h2>
+      <div id="questionsContainer"></div>
+      <div class="actions">
+        <button type="button" class="btn" id="submitBtn" onclick="submitComplaint()">التالي (إرسال الشكوى)</button>
+        <button type="button" class="btn btn-outline" onclick="goStep('categories')">رجوع</button>
+      </div>
+    </section>
+
+    <!-- الشاشة 5: رسالة التأكيد -->
+    <section class="card hidden" id="step-done">
+      <div class="success-box">
+        <h2 style="color:var(--pink-soft); margin-bottom:10px;">تم الإرسال بنجاح</h2>
+        <p style="font-size:1.1rem; line-height:1.8; margin:0;">
+          تم جمع اجاباتك , سيتم رفع شكوتك بشكل رسمي الى السيد عميد كلية علوم الحاسوب
+        </p>
+        <div class="actions" style="justify-content:center;">
+          <button type="button" class="btn btn-outline" onclick="resetAndHome()">العودة للصفحة الرئيسية</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- واجهة السيد عميد الكلية -->
+    <section class="card hidden" id="step-dean">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2>واجهة السيد عميد الكلية — الشكاوى السرية</h2>
+          <div class="sub">التدريسي المشتكى عليه: م.د. رغيد داود</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-outline" onclick="loadDeanComplaints()">تحديث</button>
+          <button type="button" class="btn btn-outline" onclick="goStep('role')">خروج</button>
+        </div>
+      </div>
+      <div id="deanResults" style="margin-top:16px;"></div>
+    </section>
+  </div>
+
+  <script>
+    const DB_URL = "https://complaints-portal-5ad94-default-rtdb.firebaseio.com";
+    const DEAN_PIN = "20260012";
+
+    const QUESTION_BANK = {
+      "الكوزات": [
+        { id: "q_quiz_1", text: "هل ادى التدريسي كل الكوزات المطلوبة منه ؟", hasExtra: false },
+        { id: "q_quiz_2", text: "هل تتطابق درجة الكوز مع الدرجة الموجودة في السعي النهائي ؟", hasExtra: false },
+        { id: "q_quiz_3", text: "هل هناك اتفاق مع التدريسي بخصوص كوز ولم يفي به ؟", hasExtra: false },
+        { id: "q_quiz_4", text: "هل لديك سؤال اخر ؟", hasExtra: true }
+      ],
+      "الواجبات": [
+        { id: "q_hw_1", text: "هل طلب منك التدريسي جميع الواجبات المقررة ؟", hasExtra: false },
+        { id: "q_hw_2", text: "هل لديك سؤال اخر ؟", hasExtra: true }
+      ],
+      "المناقشة": [
+        { id: "q_disc_1", text: "هل اجرى التدريسي حلقة نقاشية للطلبة جميعاً ؟", hasExtra: false },
+        { id: "q_disc_2", text: "هل لديك سؤال اخر ؟", hasExtra: true }
+      ],
+      "التقرير": [
+        { id: "q_rep_1", text: "هل طلب منك التدريسي تقرير ؟", hasExtra: false },
+        { id: "q_rep_2", text: "هل لديك سؤال اخر ؟", hasExtra: true }
+      ]
+    };
+
+    let currentProfile = null;
+    let selectedCategories = [];
+    let otherText = "";
+
+    const goStep = s => ["role", "profile", "categories", "questions", "done", "dean"]
+      .forEach(x => document.getElementById("step-" + x).classList.toggle("hidden", x !== s));
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function toggleOtherInput() {
+      const checked = document.getElementById("catOther").checked;
+      document.getElementById("otherInputWrap").classList.toggle("hidden", !checked);
+    }
+
+    function saveProfileAndNext() {
+      const fullName = document.getElementById("fullName").value.trim().replace(/\s+/g, " ");
+      const department = document.getElementById("department").value;
+      const stage = document.getElementById("stage").value;
+      const studyType = document.getElementById("studyType").value;
+
+      if (!fullName || !department || !stage || !studyType) {
+        return alert("يرجى إكمال جميع الحقول (الاسم الثلاثي، القسم، المرحلة، نوع الدراسة).");
+      }
+      currentProfile = { fullName, department, stage, studyType };
+      goStep("categories");
+    }
+
+    function goToQuestions() {
+      selectedCategories = [...document.querySelectorAll("#categoriesGrid input:checked")].map(i => i.value);
+      if (!selectedCategories.length) return alert("يرجى اختيار سبب واحد على الأقل للشكوى.");
+
+      if (selectedCategories.includes("غيرها")) {
+        otherText = document.getElementById("otherDetails").value.trim();
+        if (!otherText) return alert("يرجى كتابة تفاصيل الشكوى في حقل (غيرها).");
+      } else {
+        otherText = "";
+      }
+
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = "";
+
+      selectedCategories.forEach(cat => {
+        if (cat === "غيرها") {
+          const box = document.createElement("div");
+          box.className = "q-group";
+          box.innerHTML = `<h3>غيرها</h3><div class="sub" style="color:var(--text);">${escapeHtml(otherText)}</div>`;
+          container.appendChild(box);
+          return;
+        }
+        const qs = QUESTION_BANK[cat] || [];
+        const box = document.createElement("div");
+        box.className = "q-group";
+        box.innerHTML = `<h3>${escapeHtml(cat)}</h3>` + qs.map((q, idx) => `
+          <div class="q-item">
+            <div><strong>${idx + 1}- ${escapeHtml(q.text)}</strong></div>
+            <div class="tf-row">
+              <label><input type="radio" name="${q.id}" value="صحيح" onchange="toggleExtra('${q.id}', ${q.hasExtra}, true)" /> صحيح</label>
+              <label><input type="radio" name="${q.id}" value="خطأ" onchange="toggleExtra('${q.id}', ${q.hasExtra}, false)" /> خطأ</label>
+            </div>
+            ${q.hasExtra ? `
+              <div id="extra_${q.id}" class="hidden" style="margin-top:10px;">
+                <textarea id="extra_text_${q.id}" rows="2" placeholder="اكتب سؤالك هنا..."></textarea>
+              </div>
+            ` : ""}
+          </div>
+        `).join("");
+        container.appendChild(box);
+      });
+
+      goStep("questions");
+    }
+
+    function toggleExtra(qId, hasExtra, isTrue) {
+      if (!hasExtra) return;
+      const el = document.getElementById("extra_" + qId);
+      if (el) el.classList.toggle("hidden", !isTrue);
+    }
+
+    async function submitComplaint() {
+      const answers = {};
+      for (const cat of selectedCategories) {
+        if (cat === "غيرها") continue;
+        const qs = QUESTION_BANK[cat] || [];
+        answers[cat] = [];
+        for (const q of qs) {
+          const picked = document.querySelector(`input[name="${q.id}"]:checked`);
+          if (!picked) {
+            return alert(`يرجى الإجابة على السؤال التالي في قسم (${cat}):\n${q.text}`);
+          }
+          const ansObj = { question: q.text, answer: picked.value };
+          if (q.hasExtra && picked.value === "صحيح") {
+            const extraVal = (document.getElementById("extra_text_" + q.id)?.value || "").trim();
+            if (!extraVal) return alert(`يرجى كتابة سؤالك الإضافي في قسم (${cat}).`);
+            ansObj.extraQuestion = extraVal;
+          }
+          answers[cat].push(ansObj);
+        }
+      }
+
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+
+      const id = String(Date.now());
+      const payload = {
+        id,
+        instructor: "م.د. رغيد داود",
+        profile: currentProfile,
+        categories: selectedCategories,
+        otherDetails: otherText,
+        answers,
+        createdAt: new Date().toLocaleString("ar-IQ")
+      };
+
+      try {
+        const res = await fetch(`${DB_URL}/complaints/students/${id}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("فشل الاتصال بقاعدة البيانات");
+        goStep("done");
+      } catch (err) {
+        alert("تعذر إرسال الشكوى: " + (err.message || err));
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function resetAndHome() {
+      currentProfile = null;
+      selectedCategories = [];
+      otherText = "";
+      document.getElementById("fullName").value = "";
+      document.getElementById("department").value = "";
+      document.getElementById("stage").value = "";
+      document.getElementById("otherDetails").value = "";
+      document.querySelectorAll("#categoriesGrid input:checked").forEach(i => i.checked = false);
+      toggleOtherInput();
+      goStep("role");
+    }
+
+    function openDeanModal() {
+      const pin = prompt("أدخل رمز مرور السيد عميد الكلية:");
+      if (pin === DEAN_PIN) {
+        goStep("dean");
+        loadDeanComplaints();
+      } else if (pin !== null) {
+        alert("رمز المرور غير صحيح.");
+      }
+    }
+
+    async function loadDeanComplaints() {
+      const out = document.getElementById("deanResults");
+      out.innerHTML = `<div class="sub">جاري تحميل الشكاوى...</div>`;
+      try {
+        const data = await (await fetch(`${DB_URL}/complaints/students.json`)).json();
+        const list = data ? Object.values(data).sort((a, b) => Number(b.id) - Number(a.id)) : [];
+        if (!list.length) {
+          out.innerHTML = `<div class="student-box">لا توجد شكاوى مسجلة حالياً.</div>`;
+          return;
+        }
+        out.innerHTML = list.map(c => {
+          const p = c.profile || {};
+          const titleLine = `${p.fullName || ""} + ${p.department || ""} + ${p.stage || ""} + ${p.studyType || ""}`;
+          const catsHtml = Object.entries(c.answers || {}).map(([cat, qs]) => `
+            <div class="entry">
+              <strong>${escapeHtml(cat)}</strong>
+              ${qs.map(item => `
+                <div style="margin-top:6px;">
+                  <div>• ${escapeHtml(item.question)} — <strong style="color:var(--blue);">${escapeHtml(item.answer)}</strong></div>
+                  ${item.extraQuestion ? `<div class="sub" style="color:#fdf2f8;">السؤال الإضافي: ${escapeHtml(item.extraQuestion)}</div>` : ""}
+                </div>
+              `).join("")}
+            </div>
+          `).join("");
+
+          const otherHtml = c.otherDetails
+            ? `<div class="entry"><strong>غيرها:</strong> ${escapeHtml(c.otherDetails)}</div>`
+            : "";
+
+          return `
+            <div class="student-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                <div>
+                  <strong style="font-size:1.02rem;">${escapeHtml(titleLine)}</strong>
+                  <div class="sub">${escapeHtml(c.createdAt || "")}</div>
+                </div>
+                <button type="button" class="btn btn-danger" style="padding:6px 12px;" onclick="deleteComplaint('${escapeHtml(c.id)}')">حذف</button>
+              </div>
+              ${catsHtml}
+              ${otherHtml}
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        out.innerHTML = `<div class="student-box">تعذر تحميل الشكاوى: ${escapeHtml(err.message || err)}</div>`;
+      }
+    }
+
+    async function deleteComplaint(id) {
+      if (!confirm("هل أنت متأكد من حذف هذه الشكوى نهائياً؟")) return;
+      try {
+        await fetch(`${DB_URL}/complaints/students/${encodeURIComponent(id)}.json`, { method: "DELETE" });
+        loadDeanComplaints();
+      } catch (err) {
+        alert("تعذر الحذف: " + (err.message || err));
+      }
+    }
+
+    (async () => {
+      try {
+        if ((await fetch(`${DB_URL}/.json?shallow=true`)).ok) {
+          document.getElementById("dbStatus").textContent = "متصل بـ Firebase Realtime Database";
+        }
+      } catch {
+        document.getElementById("dbStatus").textContent = "تحقق من الاتصال";
+      }
+    })();
+  </script>
+</body>
+</html>
