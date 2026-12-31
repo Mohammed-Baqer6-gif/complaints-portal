@@ -447,7 +447,7 @@
         }
         out.innerHTML = list.map(c => {
           const p = c.profile || {};
-          const titleLine = `${p.fullName || ""} + ${p.department || ""} + ${p.stage || ""} + ${p.studyType || ""}`;
+          const titleLine = [p.fullName, p.department, p.stage, p.studyType].filter(Boolean).join(" / ");
           const catsHtml = Object.entries(c.answers || {}).map(([cat, qs]) => `
             <div class="entry">
               <strong>${escapeHtml(cat)}</strong>
